@@ -8,13 +8,18 @@
 </head>
 <body>
   <main class="page">
-    <h1 class="greeting">Let’s go to campus, User!</h1>
+    <h1 class="greeting">Let’s go to campus, <span id="user-name">User</span>!</h1>
 
     <div class="panel">
 
       <!-- ============ MAIN VIEW ============ -->
       <section id="view-home" class="view view--home">
-        <input class="search" type="search" placeholder="Search for your campus" aria-label="Search for your campus">
+        <div class="search-row">
+          <input class="search" type="search" list="campus-list"
+                placeholder="Search for your campus" aria-label="Search for your campus">
+          <datalist id="campus-list"></datalist>
+          <button class="btn" type="button" data-open-book>Book a ride</button>
+        </div>
 
         <div class="map">MAP PLACEHOLDER</div>
 
@@ -22,7 +27,8 @@
           <div class="wallet">
             <div class="wallet__balance">
               <span class="wallet__label">UniPool</span>
-              <span class="wallet__amount">Rp500.00</span>
+              <!-- CHANGED: id so JS can update it -->
+              <span class="wallet__amount" id="wallet-amount">Rp0</span>
             </div>
             <div class="actions">
               <button class="action" type="button"><span class="action__icon"></span>Top up</button>
@@ -32,8 +38,9 @@
           </div>
 
           <dl class="stats">
-            <dt>Total CO2 saved:</dt><dd>2.5kg</dd>
-            <dt>Total Rides:</dt><dd>25</dd>
+            <dt>Total CO2 saved:</dt><dd id="co2-total">0 kg</dd>
+            <dt>Total Rides:</dt><dd id="rides-total">0</dd>
+            <dt>Saved route:</dt><dd id="saved-route">None yet</dd>
           </dl>
         </div>
 
@@ -44,12 +51,9 @@
               <thead>
                 <tr><th>No.</th><th>Date</th><th>Route</th><th>Driver name</th></tr>
               </thead>
-              <tbody>
-                <tr><td colspan="4" class="empty">No booked rides yet</td></tr>
-              </tbody>
+              <tbody id="booked-body"></tbody>
             </table>
           </div>
-          <button class="btn" type="button" data-open-book>Book a ride</button>
         </div>
       </section>
 
@@ -57,27 +61,104 @@
       <section id="view-book" class="view view--book" hidden>
         <div class="book-left">
           <div class="route-box">
-            <input type="text" placeholder="Pickup location" aria-label="Pickup location">
+            <select id="pickup" aria-label="Pickup area"></select>
             <hr>
-            <input type="text" placeholder="Campus destination" aria-label="Campus destination">
+            <select id="campus" aria-label="Campus"></select>
           </div>
 
           <div class="map map--tall">MAP PLACEHOLDER</div>
           <div class="route-info"></div>
         </div>
 
+        <!-- CHANGED: the whole right side is now 5 steps -->
         <div class="book-right">
-          <div class="book-head">
-            <h2>Book a Ride</h2>
-            <button class="back" type="button" data-open-home>← Back</button>
+          <div class="book-head" id="book-head">
+              <h2 id="book-title">Book a Ride</h2>
+              <button class="back" type="button" data-open-home>← Back</button>
           </div>
-          <p>New route</p>
+
+          <!-- STEP 1: form -->
+          <div id="step-form">
+            <label for="date">Date of Pickup:</label>
+            <input id="date" type="date">
+
+            <div class="map calendar-box">CALENDAR PLACEHOLDER</div>
+
+            <label for="time">Time of Pickup:</label>
+            <input id="time" type="time" value="07:00">
+
+            <label class="check"><input type="checkbox" id="save-route"> Save as my main route</label>
+
+            <button class="btn" id="find-btn" type="button">Find a ride</button>
+          </div>
+
+          <!-- STEP 2: loading -->
+          <div id="step-loading" class="step-center" hidden>
+            <div class="spinner"></div>
+            <p><strong>Finding your best match...</strong></p>
+            <p id="loading-text" class="muted"></p>
+          </div>
+
+          <!-- STEP 3: result + payment -->
+          <div id="step-result" hidden>
+            <div class="driver-card">
+              <div class="photo"></div>
+              <div>
+                <strong id="r-name"></strong><br>
+                <span id="r-rating"></span> ★ · <span id="r-seats"></span> seat(s) left
+              </div>
+            </div>
+            <dl class="details">
+              <dt>Route</dt><dd id="r-route"></dd>
+              <dt>Time gap</dt><dd id="r-gap"></dd>
+              <dt>Travel time</dt><dd id="r-travel"></dd>
+              <dt>Est. CO2 saved</dt><dd id="r-co2"></dd>
+            </dl>
+            <div class="pay-box">
+              <div>Fare: <strong id="pay-fare"></strong></div>
+              <div>Wallet balance: <span id="pay-balance"></span></div>
+            </div>
+            <button class="btn" id="pay-btn" type="button">Confirm payment</button>
+            <p id="pay-msg" hidden></p>
+          </div>
+
+          <!-- STEP 4: no match -->
+          <div id="step-nomatch" hidden>
+            <p><strong>No driver found</strong> for that time.</p>
+            <button class="btn" id="change-time-btn" type="button">Change time</button>
+            <button class="btn btn--ghost" id="notify-btn" type="button">Notify me when a driver is found</button>
+            <p id="notify-msg" hidden>We'll notify you when a driver is available.</p>
+          </div>
+
+          <!-- STEP 5: trip summary -->
+          <div id="step-summary" hidden>
+            <div class="driver-card">
+              <div class="photo"></div>
+              <strong id="s-name"></strong>
+            </div>
+            <dl class="details">
+              <dt>When</dt><dd id="s-when"></dd>
+              <dt>Route</dt><dd id="s-route"></dd>
+              <dt>Car</dt><dd id="s-car"></dd>
+              <dt>Colour</dt><dd id="s-color"></dd>
+              <dt>Plate</dt><dd id="s-plate"></dd>
+              <dt>Paid</dt><dd id="s-paid"></dd>
+              <dt>CO2 saved</dt><dd id="s-co2"></dd>
+            </dl>
+            <button class="btn btn--ghost" type="button" data-demo>Chat</button>
+            <button class="btn btn--ghost" type="button" data-demo>Call</button>
+            <button class="btn" id="done-btn" type="button">Back to home</button>
+          </div>
         </div>
       </section>
 
     </div>
   </main>
 
+  <!-- CHANGED: order matters -->
+  <script src="data.js"></script>
+  <script src="emissions.js"></script>
+  <script src="heuristic.js"></script>
   <script src="home.js"></script>
 </body>
 </html>
