@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home – UniPool</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <main class="page">
+    <h1 class="greeting">Let’s go to campus, User!</h1>
+
+    <div class="panel">
+
+      <!-- ============ MAIN VIEW ============ -->
+      <section id="view-home" class="view view--home">
+        <input class="search" type="search" placeholder="Search for your campus" aria-label="Search for your campus">
+
+        <div class="map">MAP PLACEHOLDER</div>
+
+        <div class="left">
+          <div class="wallet">
+            <div class="wallet__balance">
+              <span class="wallet__label">UniPool</span>
+              <span class="wallet__amount">Rp500.00</span>
+            </div>
+            <div class="actions">
+              <button class="action" type="button"><span class="action__icon"></span>Top up</button>
+              <button class="action" type="button" data-open-book><span class="action__icon"></span>BookRides</button>
+              <button class="action" type="button"><span class="action__icon"></span>History</button>
+            </div>
+          </div>
+
+          <dl class="stats">
+            <dt>Total CO2 saved:</dt><dd>2.5kg</dd>
+            <dt>Total Rides:</dt><dd>25</dd>
+          </dl>
+        </div>
+
+        <div class="right">
+          <div class="booked">
+            <h2>Booked dates and routes:</h2>
+            <table>
+              <thead>
+                <tr><th>No.</th><th>Date</th><th>Route</th><th>Driver name</th></tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="4" class="empty">No booked rides yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <button class="btn" type="button" data-open-book>Book a ride</button>
+        </div>
+      </section>
+
+      <!-- ============ BOOK A RIDE VIEW ============ -->
+      <section id="view-book" class="view view--book" hidden>
+        <div class="book-left">
+          <div class="route-box">
+            <input type="text" placeholder="Pickup location" aria-label="Pickup location">
+            <hr>
+            <input type="text" placeholder="Campus destination" aria-label="Campus destination">
+          </div>
+
+          <div class="map map--tall">MAP PLACEHOLDER</div>
+          <div class="route-info"></div>
+        </div>
+
+        <div class="book-right">
+          <div class="book-head">
+            <h2>Book a Ride</h2>
+            <button class="back" type="button" data-open-home>← Back</button>
+          </div>
+          <p>New route</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="home.js"></script>
+</body>
+</html>
