@@ -52,14 +52,20 @@ function loadHome() {
 
   const route = JSON.parse(localStorage.getItem('savedRoute')); // null if none
   if (route) {
-    const p = areas.find(a => a.id === route.pickupId);
-    const c = campuses.find(c => c.id === route.campusId);
-    document.getElementById('saved-route').textContent = p.name + ' → ' + c.name;
     pickupSel.value = route.pickupId;
     campusSel.value = route.campusId;
   }
 
   const rides = JSON.parse(localStorage.getItem('rides')) || [];
+  const todayStr = new Date().toLocaleDateString('en-CA');
+  const upcoming = rides
+    .filter(r => r.date >= todayStr)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  
+  document.getElementById('next-ride').textContent = upcoming.length
+    ? upcoming[0].date + ' - ' + upcoming[0].route
+    : 'None booked';
+  
   const co2 = rides.reduce((sum, r) => sum + r.co2, 0);
   document.getElementById('rides-total').textContent = rides.length;
   document.getElementById('co2-total').textContent = co2.toFixed(1) + ' kg';
@@ -96,14 +102,20 @@ document.getElementById('find-btn').addEventListener('click', () => {
   }, 700);
 
   setTimeout(() => {                    // wait 2 seconds, then decide
+    const near = driversNearPickup(request.pickupId);
+    let match = findBestDriver(request, near.pool);      // nearby drivers first
+    let note = 'Nearby drivers (group ' + (near.cluster + 1) + ')';
+    if (!match) {                                        // nothing nearby: widen
+      match = findBestDriver(request);
+      note = 'Widened to all drivers';
+    }
     clearInterval(timer);
-    const match = findBestDriver(request);
-    if (match) showResult(request, match);
+    if (match) showResult(request, match, note);
     else showStep('nomatch');
   }, 2000);
 });
 
-function showResult(request, match) {
+function showResult(request, match, note) {
   const d = match.driver;
   const pickup = areas.find(a => a.id === request.pickupId);
   const campus = campuses.find(c => c.id === request.campusId);
@@ -123,6 +135,7 @@ function showResult(request, match) {
   document.getElementById('pay-fare').textContent = rp(fare);
   document.getElementById('pay-balance').textContent = rp(getWallet());
   document.getElementById('pay-msg').hidden = true;
+  document.getElementById('r-area').textContent = note;
   showStep('result');
 }
 

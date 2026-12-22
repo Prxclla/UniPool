@@ -13,26 +13,28 @@
     <form class="card" action="#" method="post">
       <h1>Sign Up</h1>
 
-      <label class="field">
+      <label id="signup-name" class="field">
         <input type="text" name="name" placeholder="Name" autocomplete="name" required>
       </label>
-      <label class="field">
+      <label id="signup-id" class="field">
         <input type="email" name="email" placeholder="Email" autocomplete="email" required>
       </label>
       <label class="field">
         <input type="tel" name="phone" placeholder="Phone Number" autocomplete="tel" required>
       </label>
-      <label class="field">
+      <label id="signup-pass" class="field">
         <input type="password" name="password" placeholder="Password" autocomplete="new-password" required>
       </label>
-      <label class="field">
+      <label id="signup-confirm" class="field">
         <input type="password" name="confirm_password" placeholder="Confirm Password" autocomplete="new-password" required>
       </label>
 
-      <button class="btn" type="submit">SIGN UP</button>
+      <button id="signup-btn" class="btn" type="submit">SIGN UP</button>
     </form>
+    <p id="signup-error" hidden></p>
 
-    <p class="switch">Already have an account? <a href="login.html">Login</a></p>
+    <p class="switch">Already have an account? <a href="Login.html">Login</a></p>
   </main>
+  <script src="SignUp.js"></script>
 </body>
 </html>

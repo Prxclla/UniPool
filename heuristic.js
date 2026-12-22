@@ -9,14 +9,14 @@ function toMinutes(hhmm) {            // ex: "07:15" -> 435
   return h * 60 + m;
 }
 
-function findBestDriver(request) {
+function findBestDriver(request, pool = drivers) {
   const pickup = areas.find(a => a.id === request.pickupId);
   const campus = campuses.find(c => c.id === request.campusId);
 
   let best = null;
   let bestScore = Infinity;
 
-  for (const d of drivers) {
+  for (const d of pool) {
     // time gap between the driver's departure and the wanted time
     const gap = Math.abs(toMinutes(d.departTime) - toMinutes(request.time));
 

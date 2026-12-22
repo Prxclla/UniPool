@@ -1,5 +1,5 @@
 // kg CO2 per km w placeholder values.
-const EMISSION = { car: 0.17, motorbike: 0.08 };
+const EMISSION = { car: 0.17};
 
 // Assumption: you'd have travelled alone in the same vehicle type as the driver.
 // Saved = your solo trip - the driver's extra detour for you.

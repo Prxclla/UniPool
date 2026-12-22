@@ -18,9 +18,11 @@
           <input class="search" type="search" list="campus-list"
                 placeholder="Search for your campus" aria-label="Search for your campus">
           <datalist id="campus-list"></datalist>
+          <!-- CHANGED : For js to know when button is pressed -->
           <button class="btn" type="button" data-open-book>Book a ride</button>
         </div>
 
+        <!-- TO DO : Update with fake map & animation -->
         <div class="map">MAP PLACEHOLDER</div>
 
         <div class="left">
@@ -31,22 +33,24 @@
               <span class="wallet__amount" id="wallet-amount">Rp0</span>
             </div>
             <div class="actions">
+              <!-- TO DO : Make Top Up add money for the demo -->
+              <!-- My Routes & History are not part of the demo -->
               <button class="action" type="button"><span class="action__icon"></span>Top up</button>
-              <button class="action" type="button" data-open-book><span class="action__icon"></span>BookRides</button>
-              <button class="action" type="button"><span class="action__icon"></span>History</button>
+              <button class="action" type="button" data-demo><span class="action__icon"></span>My Routes</button>
+              <button class="action" type="button" data-demo><span class="action__icon"></span>History</button>
             </div>
           </div>
 
           <dl class="stats">
             <dt>Total CO2 saved:</dt><dd id="co2-total">0 kg</dd>
             <dt>Total Rides:</dt><dd id="rides-total">0</dd>
-            <dt>Saved route:</dt><dd id="saved-route">None yet</dd>
+            <dt>Next Ride:</dt><dd id="next-ride">None booked</dd>
           </dl>
         </div>
 
         <div class="right">
           <div class="booked">
-            <h2>Booked dates and routes:</h2>
+            <h2>Upcoming rides:</h2>
             <table>
               <thead>
                 <tr><th>No.</th><th>Date</th><th>Route</th><th>Driver name</th></tr>
@@ -77,11 +81,12 @@
               <button class="back" type="button" data-open-home>← Back</button>
           </div>
 
-          <!-- STEP 1: form -->
+          <!-- STEP 1: form fillout -->
           <div id="step-form">
             <label for="date">Date of Pickup:</label>
             <input id="date" type="date">
 
+            <!-- TO DO : Add calendar to pick from then remove input date above -->
             <div class="map calendar-box">CALENDAR PLACEHOLDER</div>
 
             <label for="time">Time of Pickup:</label>
@@ -89,10 +94,11 @@
 
             <label class="check"><input type="checkbox" id="save-route"> Save as my main route</label>
 
+            <!-- TO DO : Validate that all inputs arent NULL -->
             <button class="btn" id="find-btn" type="button">Find a ride</button>
           </div>
 
-          <!-- STEP 2: loading -->
+          <!-- STEP 2: loading screen -->
           <div id="step-loading" class="step-center" hidden>
             <div class="spinner"></div>
             <p><strong>Finding your best match...</strong></p>
@@ -113,6 +119,7 @@
               <dt>Time gap</dt><dd id="r-gap"></dd>
               <dt>Travel time</dt><dd id="r-travel"></dd>
               <dt>Est. CO2 saved</dt><dd id="r-co2"></dd>
+              <dt>Search area</dt><dd id="r-area"></dd>
             </dl>
             <div class="pay-box">
               <div>Fare: <strong id="pay-fare"></strong></div>
@@ -122,7 +129,7 @@
             <p id="pay-msg" hidden></p>
           </div>
 
-          <!-- STEP 4: no match -->
+          <!-- STEP 4: only if no match -->
           <div id="step-nomatch" hidden>
             <p><strong>No driver found</strong> for that time.</p>
             <button class="btn" id="change-time-btn" type="button">Change time</button>
@@ -155,10 +162,11 @@
     </div>
   </main>
 
-  <!-- CHANGED: order matters -->
+  <!-- DON'T CHANGE THE ORDERR -->
   <script src="data.js"></script>
   <script src="emissions.js"></script>
   <script src="heuristic.js"></script>
+  <script src="kmeans.js"></script>
   <script src="home.js"></script>
 </body>
 </html>
