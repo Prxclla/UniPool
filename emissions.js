@@ -1,8 +1,7 @@
-// kg CO2 per km w placeholder values.
-const EMISSION = { car: 0.276};
+// kg CO2 per km for a car
+// Calculation:: 19.6 lb CO2/gallon ÷ 20 miles/gallon, converted to kg/km = 0.276
+const CAR_EMISSION = 0.276;
 
-// Assumption: you'd have travelled alone in the same vehicle type as the driver.
-// Saved = your solo trip - the driver's extra detour for you.
-function estimateCo2Saved(soloKm, detourKm, vehicle) {
-  return Math.max(0, EMISSION[vehicle] * (soloKm - detourKm));
+function estimateCo2Saved(soloKm, detourKm) {
+  return Math.max(0, CAR_EMISSION * (soloKm - detourKm));
 }

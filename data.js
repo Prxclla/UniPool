@@ -17,9 +17,9 @@ const drivers = [
     departTime: "07:00", seatsLeft: 2, vehicle: "car",
     carType: "Toyota Avanza", carColor: "Silver", plate: "B 1234 XYZ" },
 
-  { id: 2, name: "Sari", photo: "", rating: 4.5, x: 5,  y: 4,  campusId: "anggrek",
-    departTime: "07:15", seatsLeft: 1, vehicle: "motorbike",
-    carType: "Honda Vario", carColor: "Black", plate: "B 5678 ABC" },
+  { id: 2, name: "Sari", photo: "", rating: 4.5, x: 5, y: 4, campusId: "anggrek",
+    departTime: "07:15", seatsLeft: 2, vehicle: "car",
+    carType: "Toyota Agya", carColor: "Black", plate: "B 5678 ABC" },
 
   { id: 3, name: "Dewi", photo: "", rating: 4.6, x: 6,  y: 2,  campusId: "anggrek",
     departTime: "07:30", seatsLeft: 2, vehicle: "car",
@@ -37,7 +37,7 @@ const drivers = [
     departTime: "07:00", seatsLeft: 3, vehicle: "car",
     carType: "Daihatsu Xenia", carColor: "Grey", plate: "B 2468 MNO" },
 
-  { id: 7, name: "Tono", photo: "", rating: 4.3, x: 22, y: 6,  campusId: "bekasi",
-    departTime: "07:45", seatsLeft: 1, vehicle: "motorbike",
-    carType: "Yamaha NMAX", carColor: "Green", plate: "B 1357 PQR" }
+  { id: 7, name: "Tono", photo: "", rating: 4.3, x: 22, y: 6, campusId: "bekasi",
+    departTime: "07:45", seatsLeft: 2, vehicle: "car",
+    carType: "Daihatsu Ayla", carColor: "Green", plate: "B 1357 PQR" }
 ];
